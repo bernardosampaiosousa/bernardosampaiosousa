@@ -1,32 +1,46 @@
 # Bernardo Sampaio
 
-Backend Developer | AI & Automation Engineering · Belo Horizonte, Brazil
+**Backend Developer | AI & Automation Engineering**
 
-I'm studying Computer Science at PUC Minas and currently work at Acuracce. My focus is backend development: APIs, SQL databases, integrations, and business rules. I also work with Python and AI integrations, with an interest in reliable workflow automation and reproducible machine-learning systems.
+Belo Horizonte, Brazil · [LinkedIn](https://www.linkedin.com/in/bernardo-sampaiodev/)
 
-My work projects are private, so this GitHub is where I share independent projects and keep track of what I'm learning.
+I work at Acuracce and study Computer Science at PUC Minas. My focus is building APIs, integrating services, and translating business requirements into reliable software. I also work with Python, AI integrations, and cloud infrastructure.
 
-## Projects
+My work projects are private. The repositories below are independent projects where I explore practical engineering problems, document my decisions, and test the behavior of the systems I build.
 
-- **[FlowPilot Engine](https://github.com/bernardosampaiosousa/flowpilot-engine)** — An asynchronous support-ticket workflow engine using FastAPI and SQLite. It includes persistent job queues, idempotent submission, bounded retries, and optional LLM-based classification and a read-only operations dashboard.
+## Selected projects
 
-- **[ML Systems Lab](https://github.com/bernardosampaiosousa/ml-systems-lab)** — A PyTorch project covering model training, held-out evaluation, saved checkpoints, CPU inference benchmarks, and numerical stability checks, plus a FastAPI inference service and drawing demo. The baseline reached 97.78% test accuracy on handwritten digits, with automated tests and a report of the measurements.
-- **[OrderFlow API](https://github.com/bernardosampaiosousa/orderflow-api)** — An order management API. I focused on transactional checkout and preventing two purchases from selling the same stock. Built with TypeScript, Express, and MySQL, with Swagger UI, versioned migrations, and a reproducible local k6 benchmark.
-- **[RelayForge API](https://github.com/bernardosampaiosousa/relayforge-api)** — A webhook service with signed requests, retries, and a background worker. Built with TypeScript, Fastify, and PostgreSQL.
-- **[RetailPulse Pipeline](https://github.com/bernardosampaiosousa/retailpulse-pipeline)** — A Python pipeline that validates retail CSV files, loads them into SQLite, and generates monthly sales reports and rule-based review flags with SQL and Pandas.
-- **[Cloud Infrastructure Lab](https://github.com/bernardosampaiosousa/cloud-infrastructure-lab)** — Terraform definitions for Cloud Run, Artifact Registry, a dedicated runtime service account, and Secret Manager, with mocked plan tests and container validation. No live cloud deployment is claimed.
+| Project | Focus | Implementation |
+| --- | --- | --- |
+| [FlowPilot Engine](https://github.com/bernardosampaiosousa/flowpilot-engine) | AI and workflow automation | FastAPI, persistent job queue, bounded retries, optional LLM classification, operations dashboard |
+| [OrderFlow API](https://github.com/bernardosampaiosousa/orderflow-api) | Backend and database reliability | TypeScript, Express, MySQL transactions, idempotent checkout, Swagger UI, versioned migrations |
+| [RelayForge API](https://github.com/bernardosampaiosousa/relayforge-api) | Asynchronous integrations | TypeScript, Fastify, PostgreSQL, signed webhooks, background workers, retry and recovery logic |
+| [ML Systems Lab](https://github.com/bernardosampaiosousa/ml-systems-lab) | Machine learning engineering | PyTorch training and evaluation, saved checkpoints, CPU benchmarks, FastAPI inference, interactive digit recognition |
+| [RetailPulse Pipeline](https://github.com/bernardosampaiosousa/retailpulse-pipeline) | Data engineering | Python, SQLite, Pandas, idempotent ETL, monthly KPIs, rule-based anomaly flags, Streamlit |
+| [Cloud Infrastructure Lab](https://github.com/bernardosampaiosousa/cloud-infrastructure-lab) | Infrastructure as code | Terraform, Cloud Run, Artifact Registry, IAM, Secret Manager, mocked infrastructure tests |
 
-## Tools I use
+## Engineering results
 
-- **Backend:** TypeScript, JavaScript, Node.js, Express, Fastify, FastAPI, REST APIs
-- **Databases:** MySQL, PostgreSQL, SQLite, SQL
-- **Python and ML:** Python, PyTorch, scikit-learn, NumPy, Pandas
-- **Cloud and tooling:** Google Cloud, Terraform, Docker, Git, GitHub Actions
-- **Testing:** Vitest, Supertest, pytest
-- **Also familiar with:** Java, C, C++
+- **OrderFlow:** 39 automated tests passed, including MySQL integration tests. A [local k6 benchmark](https://github.com/bernardosampaiosousa/orderflow-api/actions/runs/47342736976) with five virtual users completed 200 read requests with no failures and a p95 latency of 10.72 ms. This is a small catalog and health-check workload, not a production capacity estimate.
+- **ML Systems Lab:** the [recorded baseline](https://github.com/bernardosampaiosousa/ml-systems-lab/blob/main/reports/baseline.md) achieved 97.78% accuracy and 0.9771 macro F1 on a held-out handwritten-digit test split. These results do not measure accuracy on new browser drawings.
+- **Cloud Infrastructure Lab:** Terraform validation, three mocked plan tests, and container HTTP checks passed. No live cloud deployment was performed.
+
+All six projects have GitHub Actions workflows. Their respective repositories contain setup instructions, tests, and documented limitations.
+
+## Technical toolkit
+
+| Area | Technologies |
+| --- | --- |
+| Backend | TypeScript, JavaScript, Node.js, Express, Fastify, FastAPI, REST APIs |
+| Databases | SQL, MySQL, PostgreSQL, SQLite |
+| Data and AI | Python, Pandas, NumPy, PyTorch, scikit-learn, LLM integrations |
+| Cloud and DevOps | Google Cloud, Docker, Terraform, Git, GitHub Actions |
+| Testing | Vitest, Supertest, pytest, k6 |
+
+Also familiar with Java, C, and C++.
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/bernardo-sampaiodev/)
+Open to backend, software engineering, AI automation, and data-oriented roles with international teams.
 
-I'm interested in backend, Python, AI automation, and machine-learning engineering opportunities, including remote roles with international teams.
+[Connect on LinkedIn](https://www.linkedin.com/in/bernardo-sampaiodev/)
