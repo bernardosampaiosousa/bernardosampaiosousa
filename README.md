@@ -12,20 +12,23 @@ My work projects are private. The repositories below are independent projects wh
 
 | Project | Focus | Implementation |
 | --- | --- | --- |
-| [FlowPilot Engine](https://github.com/bernardosampaiosousa/flowpilot-engine) | AI and workflow automation | FastAPI, persistent job queue, bounded retries, optional LLM classification, operations dashboard |
-| [OrderFlow API](https://github.com/bernardosampaiosousa/orderflow-api) | Backend and database reliability | TypeScript, Express, MySQL transactions, idempotent checkout, Swagger UI, versioned migrations |
-| [RelayForge API](https://github.com/bernardosampaiosousa/relayforge-api) | Asynchronous integrations | TypeScript, Fastify, PostgreSQL, signed webhooks, background workers, retry and recovery logic |
-| [ML Systems Lab](https://github.com/bernardosampaiosousa/ml-systems-lab) | Machine learning engineering | PyTorch training and evaluation, saved checkpoints, CPU benchmarks, FastAPI inference, interactive digit recognition |
-| [RetailPulse Pipeline](https://github.com/bernardosampaiosousa/retailpulse-pipeline) | Data engineering | Python, SQLite, Pandas, idempotent ETL, monthly KPIs, rule-based anomaly flags, Streamlit |
-| [Cloud Infrastructure Lab](https://github.com/bernardosampaiosousa/cloud-infrastructure-lab) | Infrastructure as code | Terraform, Cloud Run, Artifact Registry, IAM, Secret Manager, mocked infrastructure tests |
+| [FlowPilot Engine](https://github.com/bernardosampaiosousa/flowpilot-engine) | AI and workflow automation | FastAPI, persistent job queue, bounded retries, OpenAI/Gemini/Claude adapters, token and cost tracking, operations dashboard |
+| [OrderFlow API](https://github.com/bernardosampaiosousa/orderflow-api) | Backend and database reliability | TypeScript, Express, MySQL transactions, idempotent checkout, concurrent k6 workload, Swagger UI, versioned migrations |
+| [RelayForge API](https://github.com/bernardosampaiosousa/relayforge-api) | Asynchronous integrations | TypeScript, Fastify, PostgreSQL, signed webhooks, bounded concurrent workers, retry and lease recovery |
+| [ML Systems Lab](https://github.com/bernardosampaiosousa/ml-systems-lab) | Machine learning engineering | PyTorch training and evaluation, saved checkpoints, four-model comparison, CPU benchmarks, FastAPI inference, interactive digit recognition |
+| [RetailPulse Pipeline](https://github.com/bernardosampaiosousa/retailpulse-pipeline) | Data engineering | Python, SQLite, Pandas, bounded-batch ETL, monthly KPIs, rule-based anomaly flags, Streamlit |
+| [Cloud Infrastructure Lab](https://github.com/bernardosampaiosousa/cloud-infrastructure-lab) | Infrastructure as code | Terraform, Cloud Run, Artifact Registry, IAM, Secret Manager, health probes, staged traffic rollout, mocked infrastructure tests |
 
 ## Engineering results
 
-- **OrderFlow:** 39 automated tests passed, including MySQL integration tests. A [local k6 benchmark](https://github.com/bernardosampaiosousa/orderflow-api/actions/runs/47342736976) with five virtual users completed 200 read requests with no failures and a p95 latency of 10.72 ms. This is a small catalog and health-check workload, not a production capacity estimate.
-- **ML Systems Lab:** the [recorded baseline](https://github.com/bernardosampaiosousa/ml-systems-lab/blob/main/reports/baseline.md) achieved 97.78% accuracy and 0.9771 macro F1 on a held-out handwritten-digit test split. These results do not measure accuracy on new browser drawings.
-- **Cloud Infrastructure Lab:** Terraform validation, three mocked plan tests, and container HTTP checks passed. No live cloud deployment was performed.
+- **FlowPilot:** [validated workflow engine](https://github.com/bernardosampaiosousa/flowpilot-engine/actions/runs/48617402615) with selectable OpenAI, Gemini and Claude adapters, a local rules mode, recorded token counts, configurable cost estimates and a read-only operations dashboard. Provider tests use mocked responses; no live provider billing is claimed.
+- **OrderFlow:** [concurrent checkout benchmark](https://github.com/bernardosampaiosousa/orderflow-api/actions/runs/48618463166) passed all 12 checks. Ten competing requests for four units produced four orders and six expected stock conflicts; ten requests sharing a key returned one order. MySQL confirmed exactly five persisted orders across both bursts. Measured p95: 29.17 ms for stock contention and 12.15 ms for replays, in an isolated Docker run.
+- **RelayForge:** [validated concurrency and recovery](https://github.com/bernardosampaiosousa/relayforge-api/actions/runs/48617743703). The worker claims up to four deliveries concurrently, bounds DNS waiting and separates delivery failures from database failures. PostgreSQL integration tests pass; delivery remains at least once.
+- **ML Systems Lab:** [four-model CPU comparison](https://github.com/bernardosampaiosousa/ml-systems-lab/actions/runs/48618691850). Logistic regression and the PyTorch MLP reached 97.78% accuracy on the same 270 held-out digits. The MLP recorded a 0.041 ms single-sample p95 inference latency in that run. See the [baseline report](https://github.com/bernardosampaiosousa/ml-systems-lab/blob/main/reports/baseline.md) for the original training experiment.
+- **RetailPulse:** [100,000-row synthetic ETL benchmark](https://github.com/bernardosampaiosousa/retailpulse-pipeline/actions/runs/48619267428) completed the initial import in 6.78 seconds (about 14,753 source rows/s). Reimport preserved exactly 100,000 records; revenue totals were verified. Peak traced Python allocations during import were about 0.72 MiB, excluding native SQLite memory.
+- **Cloud Infrastructure Lab:** [seven mocked Terraform plan tests and container checks](https://github.com/bernardosampaiosousa/cloud-infrastructure-lab/actions/runs/48620151285) passed, including a zero-traffic candidate, gradual traffic allocation and HTTP health probes. No actual cloud deployment was performed.
 
-All six projects have GitHub Actions workflows. Their respective repositories contain setup instructions, tests, and documented limitations.
+All six projects have GitHub Actions workflows. These measurements are from small controlled workloads, not production capacity or service-level guarantees. Each repository includes reproduction instructions and documented limitations.
 
 ## Technical toolkit
 
