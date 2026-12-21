@@ -10,25 +10,25 @@ My work projects are private. The repositories below are independent projects wh
 
 ## Selected projects
 
-| Project | Focus | Implementation |
-| --- | --- | --- |
-| [FlowPilot Engine](https://github.com/bernardosampaiosousa/flowpilot-engine) | AI and workflow automation | FastAPI, persistent job queue, bounded retries, OpenAI/Gemini/Claude adapters, token and cost tracking, operations dashboard |
-| [OrderFlow API](https://github.com/bernardosampaiosousa/orderflow-api) | Backend and database reliability | TypeScript, Express, MySQL transactions, idempotent checkout, concurrent k6 workload, Swagger UI, versioned migrations |
-| [RelayForge API](https://github.com/bernardosampaiosousa/relayforge-api) | Asynchronous integrations | TypeScript, Fastify, PostgreSQL, signed webhooks, bounded concurrent workers, retry and lease recovery |
-| [ML Systems Lab](https://github.com/bernardosampaiosousa/ml-systems-lab) | Machine learning engineering | PyTorch training and evaluation, saved checkpoints, four-model comparison, CPU benchmarks, FastAPI inference, interactive digit recognition |
-| [RetailPulse Pipeline](https://github.com/bernardosampaiosousa/retailpulse-pipeline) | Data engineering | Python, SQLite, Pandas, bounded-batch ETL, monthly KPIs, rule-based anomaly flags, Streamlit |
-| [Cloud Infrastructure Lab](https://github.com/bernardosampaiosousa/cloud-infrastructure-lab) | Infrastructure as code | Terraform, Cloud Run, Artifact Registry, IAM, Secret Manager, health probes, staged traffic rollout, mocked infrastructure tests |
+| Project | What I built |
+| --- | --- |
+| [OrderFlow API](https://github.com/bernardosampaiosousa/orderflow-api) | TypeScript, Express and MySQL checkout API with inventory transactions, idempotency, cancellation, schema migrations and concurrent load tests. |
+| [RelayForge API](https://github.com/bernardosampaiosousa/relayforge-api) | Fastify and PostgreSQL webhook service with signed delivery, concurrent workers, bounded retries, lease recovery and per-attempt history. |
+| [FlowPilot Engine](https://github.com/bernardosampaiosousa/flowpilot-engine) | FastAPI workflow engine with a persistent queue, account-scoped jobs, optional LLM providers, usage estimates and an operations dashboard. |
+| [ML Systems Lab](https://github.com/bernardosampaiosousa/ml-systems-lab) | Reproducible PyTorch training, four-model comparison, CPU benchmarks, FastAPI inference and live in-process metrics. |
+| [RetailPulse Pipeline](https://github.com/bernardosampaiosousa/retailpulse-pipeline) | Python and SQLite ETL with bounded batches, versioned schemas, import history, file fingerprints, monthly KPIs and a Streamlit dashboard. |
+| [Cloud Infrastructure Lab](https://github.com/bernardosampaiosousa/cloud-infrastructure-lab) | Terraform design for Cloud Run, IAM, Artifact Registry and Secret Manager, with staged rollouts, structured logs and a local rollback drill. |
 
 ## Engineering results
 
-- **FlowPilot:** [validated workflow engine](https://github.com/bernardosampaiosousa/flowpilot-engine/actions/runs/48617402615) with selectable OpenAI, Gemini and Claude adapters, a local rules mode, recorded token counts, configurable cost estimates and a read-only operations dashboard. Provider tests use mocked responses; no live provider billing is claimed.
-- **OrderFlow:** [concurrent checkout benchmark](https://github.com/bernardosampaiosousa/orderflow-api/actions/runs/48618463166) passed all 12 checks. Ten competing requests for four units produced four orders and six expected stock conflicts; ten requests sharing a key returned one order. MySQL confirmed exactly five persisted orders across both bursts. Measured p95: 29.17 ms for stock contention and 12.15 ms for replays, in an isolated Docker run.
-- **RelayForge:** [validated concurrency and recovery](https://github.com/bernardosampaiosousa/relayforge-api/actions/runs/48617743703). The worker claims up to four deliveries concurrently, bounds DNS waiting and separates delivery failures from database failures. PostgreSQL integration tests pass; delivery remains at least once.
-- **ML Systems Lab:** [four-model CPU comparison](https://github.com/bernardosampaiosousa/ml-systems-lab/actions/runs/48618691850). Logistic regression and the PyTorch MLP reached 97.78% accuracy on the same 270 held-out digits. The MLP recorded a 0.041 ms single-sample p95 inference latency in that run. See the [baseline report](https://github.com/bernardosampaiosousa/ml-systems-lab/blob/main/reports/baseline.md) for the original training experiment.
-- **RetailPulse:** [100,000-row synthetic ETL benchmark](https://github.com/bernardosampaiosousa/retailpulse-pipeline/actions/runs/48619267428) completed the initial import in 6.78 seconds (about 14,753 source rows/s). Reimport preserved exactly 100,000 records; revenue totals were verified. Peak traced Python allocations during import were about 0.72 MiB, excluding native SQLite memory.
-- **Cloud Infrastructure Lab:** [seven mocked Terraform plan tests and container checks](https://github.com/bernardosampaiosousa/cloud-infrastructure-lab/actions/runs/48620151285) passed, including a zero-traffic candidate, gradual traffic allocation and HTTP health probes. No actual cloud deployment was performed.
+- **OrderFlow:** [sustained checkout benchmark](https://github.com/bernardosampaiosousa/orderflow-api/actions/runs/50884251495) — 480 purchase flows in 60 seconds, 2,503 HTTP requests, all 2,023 checks passed and no HTTP failures. Overall p95 request latency was 6.36 ms. MySQL confirmed 480 distinct orders, 96 cancellations and the expected inventory.
+- **RelayForge:** [PostgreSQL integration and quality checks](https://github.com/bernardosampaiosousa/relayforge-api/actions/runs/50882349327) — 36 unit/API tests and seven PostgreSQL integration tests passed. Delivery attempts record outcomes, latency and HTTP status; retries remain at-least-once.
+- **FlowPilot:** [account isolation and Docker validation](https://github.com/bernardosampaiosousa/flowpilot-engine/actions/runs/50883476830) — 44 Python tests and three JavaScript tests passed. User-scoped history, idempotency and model usage are verified; provider responses are mocked and cost tracking is an estimate.
+- **ML Systems Lab:** [HTTP inference and monitoring](https://github.com/bernardosampaiosousa/ml-systems-lab/actions/runs/50885244838) — 32 tests passed; 41 successful predictions and one intentionally rejected input, with no server errors. Inference p95 was 2.32 ms in the container smoke test. The [baseline experiment](https://github.com/bernardosampaiosousa/ml-systems-lab/blob/main/reports/baseline.md) reached 97.78% held-out accuracy.
+- **RetailPulse:** [100,000-row ETL benchmark](https://github.com/bernardosampaiosousa/retailpulse-pipeline/actions/runs/50888308591) — imported in 4.82 seconds and reimported in 4.75 seconds. All 100,000 records and integer-cent totals were verified; 47 tests passed, including migration, concurrency and rollback.
+- **Cloud Infrastructure Lab:** [Terraform and rollout checks](https://github.com/bernardosampaiosousa/cloud-infrastructure-lab/actions/runs/50886240080) — 14 mocked Terraform tests passed. A local HTTP drill verified staged traffic, a deliberately stopped candidate and 100 successful requests after rollback to the stable process. No GCP deployment was performed.
 
-All six projects have GitHub Actions workflows. These measurements are from small controlled workloads, not production capacity or service-level guarantees. Each repository includes reproduction instructions and documented limitations.
+Each project has a GitHub Actions workflow, reproducible instructions and documented tradeoffs. These results come from controlled CI workloads, not production capacity or service-level guarantees.
 
 ## Technical toolkit
 
